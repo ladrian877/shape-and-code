@@ -15,8 +15,12 @@ gsap.registerPlugin(ScrollTrigger);
  * vive en `animations/presets.ts` (`wordsReveal`), compartido con la timeline
  * del hero para que todos los titulos del sitio se vean igual.
  *
- * El H1 del hero de la home queda fuera: lo orquesta `animations/heroIntro.ts`
- * junto al resto de la secuencia, de ahi el `:not([data-hero-title])`.
+ * Dos titulos de la home quedan fuera, cada uno orquestado por su modulo: el
+ * H1 del hero (`animations/heroIntro.ts`, que lo encadena con el resto de la
+ * secuencia) y el de Servicios (`animations/heroCover.ts`, que lo hace entrar
+ * cuando la seccion termina de cubrir al hero). El de Servicios no puede
+ * gobernarse desde aqui: su seccion se fija, asi que el titulo deja de subir y
+ * un umbral relativo a el mismo no llegaria a cruzarse.
  *
  * Cada titulo tiene su propio ScrollTrigger: dispara al entrar en el viewport y
  * SOLO UNA VEZ (`once`), igual que la entrada del hero. No se rebobina nunca —
@@ -28,7 +32,7 @@ gsap.registerPlugin(ScrollTrigger);
  * diferidos. `wordsReveal` lo hace visible justo despues de partirlo.
  */
 
-const SELECTOR = '[data-reveal-words]:not([data-hero-title])';
+const SELECTOR = '[data-reveal-words]:not([data-hero-title]):not([data-services-title])';
 
 let cleanup: (() => void) | null = null;
 

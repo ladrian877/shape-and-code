@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { DURATION, EASE, SERVICES_CARD, SERVICES_TRACK } from './animations/config';
+import { DURATION, EASE, HERO_COVER, SERVICES_CARD, SERVICES_TRACK } from './animations/config';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,15 +78,23 @@ export function initServicesCarousel() {
       },
     });
 
-    // La 01 va aparte: cuando la sección llega, su borde izquierdo ya está a la
-    // izquierda del umbral de abajo, así que su progreso contra `trackTween`
-    // nace en 1 y no llegaría a animar nunca. Ver `firstTween`.
-    const [firstCard, ...restCards] = cards;
+    // Las tarjetas que ya asoman en pantalla van aparte: su progreso contra
+    // `trackTween` nace a medio camino —o en 1, el caso de la 01— y se quedan
+    // congeladas a media opacidad hasta que el track se mueva. Cuántas son
+    // depende del ancho: la carta tiene techo (`min(86vw, 1040px)`), así que a
+    // partir de ~1600px la 02 también asoma. Esas entran con la cascada del
+    // umbral (ver `enterTween`); las de fuera, al pasar por el track.
+    //
+    // ponytail: el reparto se mide una vez, al montar. Un resize horizontal
+    // grande antes de llegar al umbral lo dejaría obsoleto; recalcularlo en
+    // `refreshInit` es la salida si alguna vez molesta.
+    const onScreen = cards.filter((c) => c.getBoundingClientRect().left < window.innerWidth);
+    const scrubbed = cards.filter((c) => !onScreen.includes(c));
 
     // Entrada de cada tarjeta. `containerAnimation` es la pieza clave: mide la
     // posición de la tarjeta contra el tween del track (que es lo que la mueve)
     // y no contra el scroll de la página, que va en el otro eje.
-    restCards.forEach((card) => {
+    scrubbed.forEach((card) => {
       gsap.from(card, {
         autoAlpha: 0,
         x: () => window.innerWidth * (SERVICES_CARD.shiftVw / 100),
@@ -102,22 +110,33 @@ export function initServicesCarousel() {
       });
     });
 
-    // Entrada de la 01: mismo movimiento que las demás, pero disparado por la
-    // llegada de la sección al viewport en vez de por su posición en el track.
-    // Una sola vez, igual que la entrada del hero.
-    const firstTween = gsap.fromTo(
-      firstCard,
+    // Entrada de las que ya están en pantalla: mismo movimiento que las demás,
+    // pero disparado por la llegada de la sección al viewport en vez de por su
+    // posición en el track. Una sola vez, igual que la entrada del hero. Nace
+    // pausado, y ese estado inicial es lo que las mantiene ocultas hasta el
+    // umbral.
+    const enterTween = gsap.fromTo(
+      onScreen,
       { autoAlpha: 0, x: () => window.innerWidth * (SERVICES_CARD.shiftVw / 100) },
-      { autoAlpha: 1, x: 0, duration: DURATION.card, ease: EASE.enter, paused: true },
+      {
+        autoAlpha: 1,
+        x: 0,
+        duration: DURATION.card,
+        stagger: SERVICES_CARD.enterStagger,
+        ease: EASE.enter,
+        paused: true,
+      },
     );
 
     ScrollTrigger.create({
       trigger: section,
-      // Antes del `top top` que fija la sección.
-      start: 'top 75%',
+      // Mismo umbral que el encabezado (`animations/heroCover.ts`): las
+      // tarjetas entran cuando la sección ya cubre el 80% del viewport, no
+      // antes.
+      start: HERO_COVER.revealAt,
       once: true,
       // `invalidate()` re-evalúa la `x`, que depende del ancho del viewport.
-      onEnter: () => firstTween.invalidate().restart(),
+      onEnter: () => enterTween.invalidate().restart(),
     });
 
     return () => {

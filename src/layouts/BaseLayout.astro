@@ -75,7 +75,6 @@ const year = new Date().getFullYear();
 
   <script>
     import { initScrollSmooth, destroyScrollSmooth } from '../scripts/scrollSmooth';
-    import { initParallax, destroyParallax } from '../scripts/parallax';
     import { initServicesCarousel, destroyServicesCarousel } from '../scripts/servicesCarousel';
     import { initTextReveal, destroyTextReveal } from '../scripts/textReveal';
 
@@ -84,23 +83,21 @@ const year = new Date().getFullYear();
     // smoother antes de que el DOM se reemplace (si no, los wrappers del
     // SplitText se filtran al snapshot y el smoother apunta a nodos muertos).
     //
-    // El orden importa: `initScrollSmooth` va primero porque `initParallax`
-    // registra sus efectos contra esa instancia, y `initParallax` va al final
-    // para que sus ScrollTriggers midan con el DOM ya montado.
+    // El orden importa: `initScrollSmooth` va primero porque el resto de
+    // modulos registran sus ScrollTriggers contra esa instancia y tienen que
+    // medir con el DOM ya montado.
     //
-    // `initParallax` y `initServicesCarousel` hoy no hacen nada en estas
-    // paginas (no hay `[data-hero-parallax]` ni `[data-services]`), pero dejan
-    // el layout listo: basta anadir esos `data-*` al markup de cualquier
-    // pagina para que el efecto funcione sin volver a tocar aqui.
+    // `initServicesCarousel` hoy no hace nada en estas paginas (no hay
+    // `[data-services]`), pero deja el layout listo: basta anadir ese `data-*`
+    // al markup de cualquier pagina para que el carrusel funcione sin volver a
+    // tocar aqui.
     document.addEventListener('astro:page-load', () => {
       initScrollSmooth();
       initTextReveal();
-      initParallax();
       initServicesCarousel();
     });
     document.addEventListener('astro:before-swap', () => {
       destroyServicesCarousel();
-      destroyParallax();
       destroyTextReveal();
       destroyScrollSmooth();
     });
