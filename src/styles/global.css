@@ -1,3 +1,12 @@
+/* Poppins servida desde el propio sitio (sin Google Fonts): solo los pesos
+   que se usan. Cada CSS trae `unicode-range`, así que el navegador baja solo
+   los subconjuntos que necesita (latin en la práctica). */
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -62,7 +71,7 @@ a { color: inherit; text-decoration: none; }
 
 /* --- Movimiento reducido ---
    Los módulos de GSAP ya consultan la preferencia y se desactivan solos, pero
-   el marquee (`components/Marquee.tsx`) es una animación CSS pura y no puede.
+   el marquee (`components/Marquee.astro`) es una animación CSS pura y no puede.
    Esta regla la cubre a ella y a cualquier transición futura. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -83,23 +92,14 @@ a { color: inherit; text-decoration: none; }
   --mq-sep: #3a3a3a;
 }
 
-/* Imagen decorativa del hero: desvanecido lateral en ambos bordes */
-.hero-model {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 18%,
-    #000 82%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 18%,
-    #000 82%,
-    transparent 100%
-  );
-  /* Atenuada para que los titulos encima sean legibles. */
-  filter: opacity(0.9);
+/* Imagen decorativa del hero (escritorio): desvanecido lateral en ambos
+   bordes. En móvil la misma `<img>` es fondo a pantalla completa y va sin
+   máscara: el contraste lo pone `.hero-scrim`. */
+@media (min-width: 768px) {
+  .hero-model {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    /* Atenuada para que los titulos encima sean legibles. */
+    filter: opacity(0.9);
+  }
 }
-

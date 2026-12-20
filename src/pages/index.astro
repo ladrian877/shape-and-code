@@ -1,9 +1,12 @@
 ---
 import '../styles/global.css';
-import Marquee from '../components/Marquee';
+import Marquee from '../components/Marquee.astro';
 import Navbar from '../components/Navbar.astro';
 import Img from '../components/Img.astro';
 import Seo from '../components/Seo.astro';
+import { getImage } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+import { IMAGE_PRESETS } from '../config/imagePresets';
 import { navLinks, navCta, siteBrand, siteLogo } from '../config/nav';
 import { workItems } from '../config/work';
 import { ViewTransitions } from 'astro:transitions';
@@ -77,6 +80,15 @@ const plans = [
 
 const year = new Date().getFullYear();
 
+// Fuente móvil del `<picture>` del hero (la de escritorio la genera `<Img>`).
+const heroMobileSrc = resolveImage('hero/backgroundasset-mobile.png');
+const heroMobile = await getImage({
+  src: heroMobileSrc,
+  format: 'webp',
+  quality: IMAGE_PRESETS.heroMobile.quality,
+  widths: IMAGE_PRESETS.heroMobile.widths.filter((w) => w <= heroMobileSrc.width),
+});
+
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -87,9 +99,6 @@ const year = new Date().getFullYear();
     title="Shape and Code — Estudio de diseño web y marketing en Madrid"
     description="Branding, diseño web, SEO y marketing digital en Madrid. Construimos identidad, sitios y campañas que convierten atención en clientes."
   />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <ViewTransitions />
   <!-- Sin JS no hay reveal ni timeline: todo debe verse igual. -->
   <noscript><style>
@@ -145,25 +154,23 @@ const year = new Date().getFullYear();
              `[data-hero-media]`. Si compartieran elemento, uno pisaría al
              otro. -->
         <div data-hero-parallax class="absolute inset-0 pointer-events-none" style="z-index: 0;">
-          <Img
-            src="hero/backgroundasset.png"
-            preset="hero"
-            alt=""
-            aria-hidden="true"
-            data-hero-media
-            class="hero-model hidden md:block absolute bottom-[-15px] h-[78%] w-auto object-contain object-bottom pointer-events-none select-none md:right-[-24%]"
-          />
-          <!-- Móvil: fondo a pantalla completa, centrado, cover. No lleva
-               `data-hero-media`: `heroIntro.ts` usa querySelector singular
-               sobre ese atributo, así que un segundo elemento con el mismo
-               quedaría con `visibility:hidden` para siempre. -->
-          <Img
-            src="hero/backgroundasset-mobile.png"
-            preset="heroMobile"
-            alt=""
-            aria-hidden="true"
-            class="hero-model-mobile block md:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-          />
+          <!-- Una sola `<picture>`: el navegador elige la fuente por la media
+               query y descarga solo esa. Con dos `<img>` (uno oculto con
+               `display:none`) se descargaban las dos, ambas en alta
+               prioridad. Por debajo de 768px es fondo a pantalla completa
+               (cover); por encima, el modelo a la derecha con desvanecido
+               lateral (`.hero-model`, en `global.css`). -->
+          <picture>
+            <source media="(max-width: 767px)" srcset={heroMobile.srcSet.attribute} sizes={IMAGE_PRESETS.heroMobile.sizes} type="image/webp" />
+            <Img
+              src="hero/backgroundasset.png"
+              preset="hero"
+              alt=""
+              aria-hidden="true"
+              data-hero-media
+              class="hero-model absolute inset-0 w-full h-full object-cover object-center md:inset-auto md:bottom-[-15px] md:right-[-24%] md:h-[78%] md:w-auto md:object-contain md:object-bottom pointer-events-none select-none"
+            />
+          </picture>
           <div class="hero-scrim block md:hidden absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         </div>
         <!-- Hero content -->
@@ -186,7 +193,7 @@ const year = new Date().getFullYear();
 
       <!-- MARQUEE BAND — a todo el ancho, cerrando el hero -->
       <!-- <div data-hero-marquee class="relative border-t border-[#2a2a2a] border-b overflow-hidden bg-[#111111]" style="z-index: 1;">
-        <Marquee client:load items={marqueeItems} />
+        <Marquee items={marqueeItems} />
       </div> -->
     </section>
 
@@ -446,14 +453,9 @@ const year = new Date().getFullYear();
 
   <style>
     /* ---- HERO MOBILE BACKGROUND + SCRIM ----
-       En móvil el fondo `.hero-model-mobile` cubre toda la sección; el scrim
+       En móvil la imagen del hero cubre toda la sección; el scrim
        aporta el contraste base contra el texto. */
     @media (max-width: 767px) {
-      .hero-model-mobile {
-        filter: none;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
       .hero-scrim {
         background: linear-gradient(
           180deg,

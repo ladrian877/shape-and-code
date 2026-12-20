@@ -8,7 +8,7 @@
  */
 
 /** Retardo antes del primer fotograma de cualquier entrada. Convención del
- *  sitio, compartida con el marquee (ver `Marquee.tsx`). */
+ *  sitio, compartida con el marquee (ver `Marquee.astro`). */
 export const START_DELAY = 0.5;
 
 /**
