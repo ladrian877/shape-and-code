@@ -32,6 +32,9 @@ const year = new Date().getFullYear();
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <Seo title={title} description={description} />
   <ViewTransitions />
+  <!-- Vercel Web Analytics: sin cookies ni datos personales, así que no hace
+       falta banner. Solo existe en Vercel con Analytics activado en el panel. -->
+  {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   <!-- Sin JS no hay reveal ni timelines: todo debe verse igual. -->
   <noscript><style>
     [data-reveal-words],
@@ -84,7 +87,9 @@ const year = new Date().getFullYear();
         <a href="#" class="hover:text-[#fafafa] transition-colors">Behance</a>
         <a href="#" class="hover:text-[#fafafa] transition-colors">LinkedIn</a>
       </div>
-      <p class="text-[12px] text-[#8a8a8a]">© {year} — ESTUDIO CREATIVO</p>
+      <p class="text-[12px] text-[#8a8a8a]">
+        © {year} — ESTUDIO CREATIVO · <a href="/privacidad" class="hover:text-[#fafafa] transition-colors">Aviso legal y privacidad</a>
+      </p>
     </div>
   </footer>
 

@@ -70,6 +70,14 @@ const FORMSPREE_ID = 'XXXXXXXX';
           <textarea name="mensaje" required rows="5" placeholder="¿Qué necesitas? Tipo de proyecto, objetivos, plazos…" class="field resize-none"></textarea>
         </label>
 
+        <label class="flex items-start gap-3 text-[13px] text-[#a3a3a3] leading-[1.55] cursor-pointer">
+          <input type="checkbox" name="privacidad" value="aceptada" required class="mt-[3px] w-[18px] h-[18px] shrink-0 accent-[#f5f5f5] cursor-pointer" />
+          <span>
+            He leído y acepto la <a href="/privacidad" class="text-[#f5f5f5] underline underline-offset-[3px]">política de privacidad</a>.
+            Usaremos tus datos solo para responder a tu consulta; puedes ejercer tus derechos escribiendo a hola@shapeandcode.agency.
+          </span>
+        </label>
+
         <div class="flex items-center gap-x-6 gap-y-4 flex-wrap mt-2 mb-8">
           <button type="submit" class="inline-flex items-center gap-3 bg-[#f5f5f5] text-[#111111] text-[14px] sm:text-[16px] font-bold px-8 sm:px-9 py-4 sm:py-[18px] rounded-full hover:bg-[#d4d4d4] transition-colors disabled:opacity-60 disabled:cursor-wait">
             <span data-btn-label>Enviar mensaje</span> <span class="svc-arrow" aria-hidden="true">↗</span>
