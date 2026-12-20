@@ -73,6 +73,14 @@ const heroMobile = await getImage({
   quality: IMAGE_PRESETS.heroMobile.quality,
   widths: IMAGE_PRESETS.heroMobile.widths.filter((w) => w <= heroMobileSrc.width),
 });
+// Misma imagen en AVIF: ~45% menos peso a igual calidad visual. Va primero en
+// el `<picture>`; el WebP queda para navegadores sin AVIF.
+const heroMobileAvif = await getImage({
+  src: heroMobileSrc,
+  format: 'avif',
+  quality: 70,
+  widths: IMAGE_PRESETS.heroMobile.widths.filter((w) => w <= heroMobileSrc.width),
+});
 
 ---
 <BaseLayout
@@ -113,6 +121,7 @@ const heroMobile = await getImage({
                (cover); por encima, el modelo a la derecha con desvanecido
                lateral (`.hero-model`, en `global.css`). -->
           <picture>
+            <source media="(max-width: 767px)" srcset={heroMobileAvif.srcSet.attribute} sizes={IMAGE_PRESETS.heroMobile.sizes} type="image/avif" />
             <source media="(max-width: 767px)" srcset={heroMobile.srcSet.attribute} sizes={IMAGE_PRESETS.heroMobile.sizes} type="image/webp" />
             <Img
               src="hero/backgroundasset.png"
