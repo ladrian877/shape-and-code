@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Marquee from '../components/Marquee';
 import Navbar from '../components/Navbar.astro';
 import Img from '../components/Img.astro';
+import Seo from '../components/Seo.astro';
 import { navLinks, navCta, siteBrand, siteLogo } from '../config/nav';
 import { workItems } from '../config/work';
 import { ViewTransitions } from 'astro:transitions';
@@ -82,9 +83,10 @@ const year = new Date().getFullYear();
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shape and Code — Estudio Creativo</title>
-  <meta name="description" content="Diseño y estrategia digital para marcas que quieren crecer." />
-  <link rel="icon" href="/assets/mark-white.svg">
+  <Seo
+    title="Shape and Code — Estudio de diseño web y marketing en Madrid"
+    description="Branding, diseño web, SEO y marketing digital en Madrid. Construimos identidad, sitios y campañas que convierten atención en clientes."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />

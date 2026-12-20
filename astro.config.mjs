@@ -1,9 +1,12 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  integrations: [react(), tailwind({ applyBaseStyles: false })],
+  // Dominio de producción: lo usan la URL canónica, Open Graph y el sitemap.
+  site: 'https://shapeandcode.agency',
+  integrations: [react(), tailwind({ applyBaseStyles: false }), sitemap()],
 
   // Las imágenes se optimizan con `astro:assets` a través de `<Img>`
   // (`src/components/Img.astro`). El formato y la calidad se deciden allí y en

@@ -1,0 +1,68 @@
+---
+/**
+ * Metaetiquetas de <head>: título, descripción, canónica, Open Graph/Twitter,
+ * favicons y datos estructurados. Lo usan `BaseLayout.astro` e `index.astro`
+ * (la home tiene su propio <head>), así que cualquier cambio vale para todas.
+ *
+ * La URL absoluta sale de `site` en `astro.config.mjs`.
+ */
+interface Props {
+  title: string;
+  description: string;
+  /** Imagen para compartir, ruta dentro de `public/`. 1200×630. */
+  image?: string;
+}
+
+const { title, description, image = '/og-image.png' } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// La 404 no debe indexarse ni declararse canónica.
+const isNotFound = Astro.url.pathname.startsWith('/404');
+const imageUrl = new URL(image, Astro.site);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Shape and Code',
+  url: Astro.site?.href,
+  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  image: imageUrl.href,
+  email: 'hola@shapeandcode.agency',
+  description: 'Estudio de diseño, desarrollo web y marketing digital en Madrid.',
+  foundingDate: '2026',
+  founder: [
+    { '@type': 'Person', name: 'Melanie' },
+    { '@type': 'Person', name: 'Luis' },
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
+  areaServed: 'Madrid',
+  knowsLanguage: ['es', 'en'],
+};
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{isNotFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#111111" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Shape and Code" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Shape and Code — Marcas que venden. Campañas que se recuerdan." />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(organization)} />
