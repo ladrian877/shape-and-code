@@ -8,11 +8,19 @@ import { navLinks, navCta, siteBrand, siteLogo } from '../config/nav';
 interface Props {
   title?: string;
   description?: string;
+  /**
+   * La home: navbar en modo `morph` (transparente sobre el hero), timeline de
+   * entrada del hero (`has-hero-intro`) y su propio set de animaciones, que
+   * inicializa `index.astro` en lugar del script de abajo
+   * (`data-page-init="home"`).
+   */
+  home?: boolean;
 }
 
 const {
   title = 'Shape and Code — Estudio Creativo',
   description = 'Diseño y estrategia digital para marcas que quieren crecer.',
+  home = false,
 } = Astro.props;
 
 const year = new Date().getFullYear();
@@ -24,10 +32,18 @@ const year = new Date().getFullYear();
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <Seo title={title} description={description} />
   <ViewTransitions />
-  <!-- Sin JS no hay reveal: los titulos deben verse igual. -->
-  <noscript><style>[data-reveal-words] { visibility: visible; }</style></noscript>
+  <!-- Sin JS no hay reveal ni timelines: todo debe verse igual. -->
+  <noscript><style>
+    [data-reveal-words],
+    [data-hero-media], [data-hero-desc], [data-hero-cta],
+    [data-cta-scramble], [data-cta-button],
+    .has-hero-intro [data-navbar] { visibility: visible; }
+  </style></noscript>
 </head>
-<body class="bg-[#111111] text-[#f5f5f5] font-poppins antialiased">
+<body
+  class:list={['bg-[#111111] text-[#f5f5f5] font-poppins antialiased', home && 'has-hero-intro']}
+  data-page-init={home ? 'home' : undefined}
+>
 
   <Navbar
     logo={siteLogo}
@@ -36,7 +52,13 @@ const year = new Date().getFullYear();
     brand={siteBrand}
     links={navLinks}
     cta={navCta}
+    homeHref={home ? '#top' : '/'}
+    morph={home}
   />
+
+  <!-- Capas `position: fixed` de la página (p. ej. el panel de Trabajo de la
+       home). Van fuera del wrapper por el mismo motivo que el `<Navbar>`. -->
+  <slot name="overlay" />
 
   <!-- Envoltorio de ScrollSmoother (`scripts/scrollSmooth.ts`). El contenido va
        dentro porque el smoother lo desplaza con un `transform`; el `<Navbar>`
@@ -46,7 +68,7 @@ const year = new Date().getFullYear();
   <div id="smooth-wrapper">
   <div id="smooth-content">
 
-  <main class="overflow-x-clip">
+  <main id="top" class="overflow-x-clip">
     <slot />
   </main>
 
@@ -62,7 +84,7 @@ const year = new Date().getFullYear();
         <a href="#" class="hover:text-[#fafafa] transition-colors">Behance</a>
         <a href="#" class="hover:text-[#fafafa] transition-colors">LinkedIn</a>
       </div>
-      <p class="text-[12px] text-[#737373]">© {year} — ESTUDIO CREATIVO</p>
+      <p class="text-[12px] text-[#8a8a8a]">© {year} — ESTUDIO CREATIVO</p>
     </div>
   </footer>
 
@@ -87,7 +109,11 @@ const year = new Date().getFullYear();
     // `[data-services]`), pero deja el layout listo: basta anadir ese `data-*`
     // al markup de cualquier pagina para que el carrusel funcione sin volver a
     // tocar aqui.
+    //
+    // Con ViewTransitions este listener sigue vivo al navegar a la home, que
+    // trae su propio set de animaciones (en orden distinto): ahí no hace nada.
     document.addEventListener('astro:page-load', () => {
+      if (document.body.dataset.pageInit === 'home') return;
       initScrollSmooth();
       initTextReveal();
       initServicesCarousel();

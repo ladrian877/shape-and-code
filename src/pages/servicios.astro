@@ -1,36 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from '../components/CtaSection.astro';
 
 const services = [
   {
-    num: '01',
+    id: 'branding',
     title: 'Branding e identidad',
     desc: 'Construimos marcas con criterio: una base sólida que se ve, suena y se siente coherente en cada punto de contacto.',
     deliverables: ['Naming', 'Logotipo', 'Sistema visual', 'Guía de marca', 'Tono de voz', 'Papelería'],
   },
   {
-    num: '02',
-    title: 'Diseño web / UX-UI',
-    desc: 'Sitios y productos rápidos, claros y pensados para convertir visitas en clientes. Diseño y desarrollo en un mismo equipo.',
-    deliverables: ['Diseño UX/UI', 'Webs a medida', 'Landing pages', 'Prototipado', 'Responsive', 'CMS'],
+    id: 'soluciones-ia',
+    title: 'Soluciones con IA',
+    desc: 'Integramos inteligencia artificial en tu negocio: asistentes, agentes y automatizaciones que ahorran tiempo, reducen errores y escalan tu operación sin fricción.',
+    deliverables: ['Chatbots con IA', 'Agentes', 'Automatizaciones', 'Integraciones', 'CRM', 'APIs'],
   },
   {
-    num: '03',
+    id: 'desarrollo-web',
+    title: 'Desarrollo web',
+    desc: 'Sitios y productos rápidos, claros y pensados para convertir visitas en clientes. Diseño y desarrollo en un mismo equipo.',
+    deliverables: ['Webs a medida', 'Landing pages', 'Prototipado', 'Responsive', 'CMS'],
+  },
+  {
+    id: 'marketing',
     title: 'Marketing digital y campañas',
     desc: 'Estrategia, paid media y embudos que convierten. Medimos cada euro invertido para escalar lo que funciona.',
     deliverables: ['Estrategia', 'Paid media', 'Embudos', 'Email marketing', 'Contenido', 'Analítica'],
   },
   {
-    num: '04',
+    id: 'seo',
     title: 'SEO / SEM',
     desc: 'Posicionamiento orgánico y de pago para que te encuentren cuando importa, con reporting claro y accionable.',
     deliverables: ['SEO técnico', 'Contenidos', 'Google Ads', 'Keyword research', 'Link building', 'Reporting'],
-  },
-  {
-    num: '05',
-    title: 'Automatizaciones',
-    desc: 'Conectamos tus herramientas y automatizamos procesos para que tu operación ahorre tiempo, reduzca errores y escale sin fricción.',
-    deliverables: ['Workflows', 'Integraciones', 'CRM', 'Chatbots', 'Email flows', 'APIs'],
   },
 ];
 
@@ -56,7 +57,7 @@ const steps = [
         Cinco áreas de trabajo que se combinan según lo que tu marca necesita. Diseño con estética y estrategia, siempre enfocado en resultados.
       </p>
       <a href="#contacto" class="inline-flex items-center gap-[10px] bg-[#f5f5f5] text-[#111111] text-[14px] sm:text-[15px] font-semibold px-5 sm:px-[26px] py-[13px] sm:py-[15px] rounded-full hover:bg-[#d4d4d4] transition-colors shrink-0">
-        Empezar un proyecto <span class="svc-arrow">↗</span>
+        Empezar un proyecto <span class="svc-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
   </section>
@@ -67,15 +68,14 @@ const steps = [
       <h2 class="font-extrabold tracking-[-0.03em] leading-none" style="font-size: clamp(26px, min(4vw, 7vh), 56px)">Qué hacemos</h2>
     </div>
     <div class="border-t border-[#f5f5f5]">
-      {services.map((s, i) => (
+      {services.map((s) => (
         <div
+          id={s.id}
           class="svc-block group border-b border-[#2a2a2a] hover:bg-[#f5f5f5] hover:text-[#111111] transition-colors duration-300 py-8 sm:py-[clamp(28px,5vh,48px)] px-1 sm:px-3"
         >
           <div class="svc-grid">
-            <span class="svc-num text-[12px] sm:text-[13px] opacity-[0.55] pt-1">{s.num}</span>
             <div class="svc-head">
               <h3 class="font-bold tracking-[-0.02em] leading-[1.02]" style="font-size: clamp(24px, min(3.4vw, 6vh), 46px)">{s.title}</h3>
-              <span class="svc-arrow">↗</span>
             </div>
             <div class="svc-body">
               <p class="text-[14px] sm:text-[16px] leading-[1.55] opacity-70 max-w-[52ch]">{s.desc}</p>
@@ -99,7 +99,7 @@ const steps = [
       <h2 class="font-extrabold tracking-[-0.03em] leading-none max-w-[16ch]" style="font-size: clamp(26px, min(4vw, 7vh), 56px)">Un método claro, sin sorpresas</h2>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#2a2a2a] border border-[#2a2a2a]">
-      {steps.map((step, i) => (
+      {steps.map((step) => (
         <div class="bg-[#1a1a1a] hover:bg-[#252525] transition-colors pt-7 sm:pt-8 px-5 sm:px-[26px] pb-8 sm:pb-10 min-h-[180px] sm:min-h-[clamp(170px,26vh,220px)] flex flex-col justify-between">
           <span class="text-[13px] text-[#8a8a8a]">{step.num}</span>
           <div>
@@ -111,26 +111,16 @@ const steps = [
     </div>
   </section>
 
-  <!-- CTA -->
-  <section id="contacto" class="section-full bg-[#0a0a0a] text-[#fafafa]">
-    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 py-16 sm:py-[clamp(56px,10vh,112px)]">
-      <h2 class="font-extrabold leading-[0.95] tracking-[-0.035em] max-w-[13ch]" style="font-size: clamp(34px, min(8vw, 13vh), 116px)">¿Cuál es tu próximo proyecto?</h2>
-      <div class="flex flex-col sm:flex-row flex-wrap gap-6 sm:gap-10 justify-between items-start sm:items-end mt-10 sm:mt-[clamp(32px,5vh,56px)]">
-        <a href="mailto:hola@shapeandcode.agency" class="font-semibold tracking-[-0.02em] border-b-2 border-[#8a8a8a] pb-[6px] hover:border-[#fafafa] transition-colors break-all" style="font-size: clamp(15px, min(3vw, 5vh), 38px)">
-          hola@shapeandcode.agency
-        </a>
-        <a href="mailto:hola@shapeandcode.agency" class="inline-flex items-center gap-3 bg-[#fafafa] text-[#0a0a0a] text-[14px] sm:text-[16px] font-bold px-6 sm:px-8 py-4 sm:py-[18px] rounded-full hover:bg-[#d4d4d4] transition-colors shrink-0">
-          Escribir un mensaje <span class="svc-arrow">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <CtaSection title="¿Cuál es tu próximo proyecto?" />
 
   <style>
     /* ---- SERVICE BLOCKS ---- */
+    /* Las cartas de la home enlazan a `/servicios#id`: margen para que la
+       navbar fija no tape el bloque al llegar. */
+    .svc-block { scroll-margin-top: 96px; }
     .svc-grid {
       display: grid;
-      grid-template-columns: 88px 1fr 1.2fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 0 40px;
       align-items: start;
     }
@@ -141,24 +131,10 @@ const steps = [
       gap: 20px;
     }
 
-    /* Tablet & below: stack number above, head + body in one column */
+    /* Tablet y móvil: título y cuerpo apilados en una columna. */
     @media (max-width: 1023px) {
-      .svc-grid {
-        grid-template-columns: 48px 1fr;
-        gap: 6px 16px;
-        align-items: start;
-      }
-      .svc-head { grid-column: 2; }
-      .svc-body { grid-column: 2; margin-top: 16px; }
-    }
-
-    @media (max-width: 479px) {
-      .svc-grid {
-        grid-template-columns: 1fr;
-      }
-      .svc-num { grid-column: 1; }
-      .svc-head { grid-column: 1; margin-top: 4px; }
-      .svc-body { grid-column: 1; margin-top: 14px; }
+      .svc-grid { grid-template-columns: 1fr; }
+      .svc-body { margin-top: 16px; }
     }
   </style>
 

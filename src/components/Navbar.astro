@@ -109,7 +109,7 @@ const isActive = (href: string) => {
       <div class="flex items-center gap-3">
         {cta && (
           <a href={cta.href} class="hidden lg:inline-flex items-center gap-[10px] bg-[#f5f5f5] text-[#111111] text-[13.5px] font-semibold px-5 py-[11px] rounded-full hover:bg-[#d4d4d4] transition-colors">
-            {cta.label} <span>↗</span>
+            {cta.label} <span aria-hidden="true">↗</span>
           </a>
         )}
         <button data-menu-btn class="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0" aria-label="Abrir menú" aria-expanded="false">
@@ -137,7 +137,7 @@ const isActive = (href: string) => {
     </nav>
     {cta && (
       <a href={cta.href} data-menu-link class="mt-4 inline-flex items-center gap-[10px] bg-[#f5f5f5] text-[#111111] text-[16px] font-semibold px-7 py-[14px] rounded-full hover:bg-[#d4d4d4] transition-colors">
-        {cta.label} <span>↗</span>
+        {cta.label} <span aria-hidden="true">↗</span>
       </a>
     )}
   </div>
@@ -189,6 +189,12 @@ const isActive = (href: string) => {
       getSmoother()?.paused(open);
       menuBtn?.setAttribute('aria-expanded', String(open));
       menuBtn?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      // Con el menú abierto, el resto de la página no debe recibir foco ni
+      // ser leído: `inert` nativo, sin trampa de foco a mano. El header no se
+      // toca porque contiene el botón de cerrar.
+      setPageInert(open);
+      if (open) menu.querySelector<HTMLElement>('[data-menu-link]')?.focus();
+      else menuBtn?.focus();
       if (open) {
         hb1.style.cssText = 'transform:translateY(7px) rotate(45deg)';
         hb2.style.opacity = '0';
@@ -206,6 +212,13 @@ const isActive = (href: string) => {
     );
   }
 
+  /** Vuelve inerte todo lo que queda detrás del menú móvil. */
+  function setPageInert(inert: boolean) {
+    document
+      .querySelectorAll('#smooth-wrapper, [data-work-hint]')
+      .forEach((el) => el.toggleAttribute('inert', inert));
+  }
+
   function initNavbars() {
     document.querySelectorAll<HTMLElement>('[data-navbar]').forEach(initNavbar);
   }
@@ -220,6 +233,7 @@ const isActive = (href: string) => {
   document.addEventListener('astro:before-swap', () => {
     document.body.style.overflow = '';
     getSmoother()?.paused(false);
+    setPageInert(false);
   });
 
   // Escape cierra el menú abierto (a nivel de documento para no duplicar

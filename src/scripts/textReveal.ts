@@ -67,7 +67,7 @@ export function initTextReveal() {
       gsap.set(split.targets, split.preset.from);
 
       // Los titulos ya en pantalla al cargar conservan el retardo de convencion
-      // (START_DELAY, compartido con el marquee) y se desfasan entre si para no
+      // (START_DELAY) y se desfasan entre si para no
       // arrancar todos en el mismo fotograma. Los que llegan por scroll
       // arrancan al instante: medio segundo de espera tras entrar se siente
       // roto.

@@ -7,7 +7,6 @@ import {
   enter,
   fadeInDepth,
   fadeInLeft,
-  fadeInRight,
   wordsReveal,
   type Split,
 } from './presets';
@@ -27,7 +26,6 @@ gsap.registerPlugin(ScrollTrigger);
  *   2. H1 + imagen decorativa       — a la vez; cascada de palabras + fade en profundidad
  *   3. párrafo                      — escritura (cascada por carácter)
  *   4. botón "Empezar un proyecto"  — fade desde la izquierda
- *   5. banda del marquee            — fade desde la derecha
  *
  * Los elementos arrancan en `visibility: hidden` desde `global.css`: los
  * `<script>` de Astro son diferidos y si no se verían antes de que corra esto.
@@ -41,7 +39,6 @@ const SEL = {
   title: '[data-hero-title]',
   desc: '[data-hero-desc]',
   cta: '[data-hero-cta]',
-  marquee: '[data-hero-marquee]',
 } as const;
 
 /** Por debajo de este scroll consideramos que la página se abrió arriba del
@@ -63,9 +60,8 @@ export function initHeroIntro() {
   const title = document.querySelector(SEL.title);
   const desc = document.querySelector(SEL.desc);
   const cta = document.querySelector(SEL.cta);
-  const marquee = document.querySelector(SEL.marquee);
 
-  const all = [nav, media, title, desc, cta, marquee].filter(Boolean) as Element[];
+  const all = [nav, media, title, desc, cta].filter(Boolean) as Element[];
   if (!all.length) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,12 +121,6 @@ export function initHeroIntro() {
     if (cta) {
       tl.addLabel('cta', OVERLAP);
       enter(tl, cta, fadeInLeft(), 'cta');
-    }
-
-    // 5 — Banda del marquee.
-    if (marquee) {
-      tl.addLabel('marquee', OVERLAP);
-      enter(tl, marquee, fadeInRight(), 'marquee');
     }
 
     // SplitText inyecta wrappers y cambia los offsets del documento: hay que
