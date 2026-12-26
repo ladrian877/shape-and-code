@@ -39,22 +39,22 @@ const FORMSPREE_ID = 'XXXXXXXX';
         <input type="hidden" name="_subject" value="Nuevo proyecto desde shapeandcode" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-6">
           <label class="flex flex-col gap-2">
-            <span class="text-[11px] tracking-[0.04em] text-[#8a8a8a]">NOMBRE</span>
+            <span class="text-[13px] tracking-[0.04em] text-[#8a8a8a]">NOMBRE</span>
             <input name="nombre" type="text" required placeholder="Tu nombre" class="field" />
           </label>
           <label class="flex flex-col gap-2">
-            <span class="text-[11px] tracking-[0.04em] text-[#8a8a8a]">EMAIL</span>
+            <span class="text-[13px] tracking-[0.04em] text-[#8a8a8a]">EMAIL</span>
             <input name="email" type="email" required placeholder="tu@email.com" class="field" />
           </label>
         </div>
 
         <label class="flex flex-col gap-2">
-          <span class="text-[11px] tracking-[0.04em] text-[#8a8a8a]">EMPRESA / MARCA</span>
+          <span class="text-[13px] tracking-[0.04em] text-[#8a8a8a]">EMPRESA / MARCA</span>
           <input name="empresa" type="text" placeholder="Opcional" class="field" />
         </label>
 
         <fieldset class="flex flex-col gap-4">
-          <legend class="text-[12px] sm:text-[13px] tracking-[0.04em] text-[#8a8a8a] mb-6">PRESUPUESTO ESTIMADO</legend>
+          <legend class="text-[13px] tracking-[0.04em] text-[#8a8a8a] mb-6">PRESUPUESTO ESTIMADO</legend>
           <div class="flex flex-wrap gap-3">
             {budgets.map((b, i) => (
               <label class="budget-chip">
@@ -66,7 +66,7 @@ const FORMSPREE_ID = 'XXXXXXXX';
         </fieldset>
 
         <label class="flex flex-col gap-2">
-          <span class="text-[11px] tracking-[0.04em] text-[#8a8a8a]">CUÉNTANOS</span>
+          <span class="text-[13px] tracking-[0.04em] text-[#8a8a8a]">CUÉNTANOS</span>
           <textarea name="mensaje" required rows="5" placeholder="¿Qué necesitas? Tipo de proyecto, objetivos, plazos…" class="field resize-none"></textarea>
         </label>
 
@@ -88,7 +88,7 @@ const FORMSPREE_ID = 'XXXXXXXX';
 
       <!-- CANALES -->
       <aside class="lg:border-l lg:border-[#2a2a2a] lg:pl-10">
-        <h2 class="text-[11px] tracking-[0.04em] text-[#8a8a8a] mb-6">O ESCRÍBENOS DIRECTO</h2>
+        <h2 class="text-[13px] tracking-[0.04em] text-[#8a8a8a] mb-6">O ESCRÍBENOS DIRECTO</h2>
         <ul class="flex flex-col">
           {channels.map((c) => (
             <li>
@@ -100,7 +100,7 @@ const FORMSPREE_ID = 'XXXXXXXX';
           ))}
         </ul>
         <div class="mt-10 p-6 rounded-[14px] border border-[#2a2a2a] bg-[#1a1a1a]">
-          <p class="text-[11px] tracking-[0.04em] text-[#8a8a8a] mb-3">TIEMPO DE RESPUESTA</p>
+          <p class="text-[13px] tracking-[0.04em] text-[#8a8a8a] mb-3">TIEMPO DE RESPUESTA</p>
           <p class="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.03em] leading-none">&lt; 24h</p>
           <p class="text-[13.5px] text-[#a3a3a3] mt-3 leading-[1.5]">Te respondemos en menos de un día hábil con los siguientes pasos.</p>
         </div>
