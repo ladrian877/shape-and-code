@@ -40,7 +40,8 @@ const year = new Date().getFullYear();
     [data-reveal-words],
     [data-hero-media], [data-hero-desc], [data-hero-cta],
     [data-cta-scramble], [data-cta-button],
-    .has-hero-intro [data-navbar] { visibility: visible; }
+    .has-hero-intro [data-navbar] { visibility: visible !important; }
+    [data-reveal] { opacity: 1 !important; }
   </style></noscript>
 </head>
 <body
@@ -77,18 +78,18 @@ const year = new Date().getFullYear();
 
   <!-- FOOTER -->
   <footer class="bg-[#0a0a0a] text-[#fafafa] border-t border-[#1f1f1f]">
-    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-11 flex flex-col sm:flex-row flex-wrap gap-5 sm:gap-6 justify-between items-start sm:items-center">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-[34px] flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-6 justify-between items-start sm:items-center">
       <div class="flex items-center gap-3">
         <img src="/assets/mark-white.svg" alt="" class="h-6 w-auto" />
         <span class="font-extrabold text-[14px] tracking-[0.04em]">SHAPE AND CODE</span>
       </div>
       <div class="flex gap-4 sm:gap-[26px] text-[13px] sm:text-[13.5px] text-[#a3a3a3] flex-wrap">
-        <a href="#" class="hover:text-[#fafafa] transition-colors">Instagram</a>
-        <a href="#" class="hover:text-[#fafafa] transition-colors">Behance</a>
-        <a href="#" class="hover:text-[#fafafa] transition-colors">LinkedIn</a>
+        <a href="#" class="inline-flex items-center min-h-[44px] hover:text-[#fafafa] transition-colors">Instagram</a>
+        <a href="#" class="inline-flex items-center min-h-[44px] hover:text-[#fafafa] transition-colors">Behance</a>
+        <a href="#" class="inline-flex items-center min-h-[44px] hover:text-[#fafafa] transition-colors">LinkedIn</a>
       </div>
       <p class="text-[12px] text-[#8a8a8a]">
-        © {year} — ESTUDIO CREATIVO · <a href="/privacidad" class="hover:text-[#fafafa] transition-colors">Aviso legal y privacidad</a>
+        © {year} — ESTUDIO CREATIVO · <a href="/privacidad" class="inline-flex items-center min-h-[44px] hover:text-[#fafafa] transition-colors">Aviso legal y privacidad</a>
       </p>
     </div>
   </footer>

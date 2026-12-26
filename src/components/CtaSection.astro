@@ -13,16 +13,18 @@ interface Props {
 }
 
 const { title, animated = false } = Astro.props;
-const anim = (attr: string) => (animated ? { [attr]: '' } : {});
+// Sin `animated`, el fundido común del sitio (`scripts/textReveal.ts`).
+const anim = (attr: string, reveal?: string) =>
+  animated ? { [attr]: '' } : reveal ? { [reveal]: '' } : {};
 ---
 <section id="contacto" class="section-full bg-[#0a0a0a] text-[#fafafa]" {...anim('data-cta')}>
   <div class="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 py-16 sm:py-[clamp(56px,10vh,112px)]">
-    <h2 {...anim('data-cta-scramble')} class="font-extrabold leading-[0.95] tracking-[-0.035em] max-w-[13ch] break-words" style="font-size: clamp(34px, min(8vw, 13vh), 116px)">{title}</h2>
+    <h2 {...anim('data-cta-scramble', 'data-reveal-words')} class="font-extrabold leading-[0.95] tracking-[-0.035em] max-w-[13ch] break-words" style="font-size: clamp(34px, min(8vw, 13vh), 116px)">{title}</h2>
     <div class="flex flex-col sm:flex-row flex-wrap gap-6 sm:gap-10 justify-between items-start sm:items-end mt-10 sm:mt-[clamp(32px,5vh,56px)]">
-      <a href="mailto:hola@shapeandcode.agency" {...anim('data-cta-scramble')} class="font-semibold tracking-[-0.02em] border-b-2 border-[#8a8a8a] pb-[6px] hover:border-[#fafafa] transition-colors break-all" style="font-size: clamp(15px, min(3vw, 5vh), 38px)">
+      <a href="mailto:hola@shapeandcode.agency" {...anim('data-cta-scramble', 'data-reveal')} class="relative after:absolute after:inset-x-0 after:-inset-y-[9px] after:content-[''] font-semibold tracking-[-0.02em] border-b-2 border-[#8a8a8a] pb-[6px] hover:border-[#fafafa] transition-colors break-all" style="font-size: clamp(15px, min(3vw, 5vh), 38px)">
         hola@shapeandcode.agency
       </a>
-      <a href="/contacto" {...anim('data-cta-button')} class="inline-flex items-center gap-3 bg-[#fafafa] text-[#0a0a0a] text-[14px] sm:text-[16px] font-bold px-6 sm:px-8 py-4 sm:py-[18px] rounded-full hover:bg-[#d4d4d4] transition-colors shrink-0">
+      <a href="/contacto" {...anim('data-cta-button', 'data-reveal')} class="inline-flex items-center gap-3 bg-[#fafafa] text-[#0a0a0a] text-[14px] sm:text-[16px] font-bold px-6 sm:px-8 py-4 sm:py-[18px] rounded-full hover:bg-[#d4d4d4] transition-colors shrink-0">
         Escribir un mensaje <span class="svc-arrow" aria-hidden="true">↗</span>
       </a>
     </div>

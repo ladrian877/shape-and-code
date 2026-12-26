@@ -49,6 +49,11 @@ a { color: inherit; text-decoration: none; }
    sin JS. */
 [data-reveal-words] { visibility: hidden; }
 
+/* Bloques con el mismo fundido. Si reciben el foco antes de su turno (teclado),
+   se muestran ya. */
+[data-reveal] { opacity: 0; }
+[data-reveal]:focus-within { opacity: 1 !important; }
+
 /* --- Timeline de entrada del hero (src/scripts/animations/heroIntro.ts) ---
 
    Mismo motivo que arriba: los elementos que anima la timeline arrancan

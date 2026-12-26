@@ -32,10 +32,10 @@ const team = [
       Diseño con propósito, gente con criterio.
     </h1>
     <div class="mt-8 sm:mt-[clamp(24px,4.5vh,48px)] flex flex-col sm:flex-row flex-wrap gap-6 sm:gap-12 items-start sm:items-end justify-between">
-      <p class="text-[#a3a3a3] leading-[1.5] max-w-[48ch]" style="font-size: clamp(16px, min(1.5vw, 2.4vh), 21px)">
+      <p data-reveal-words class="text-[#a3a3a3] leading-[1.5] max-w-[48ch]" style="font-size: clamp(16px, min(1.5vw, 2.4vh), 21px)">
         Somos un estudio de diseño y marketing digital. Unimos branding, web y campañas en un mismo equipo para que tu marca no solo se vea bien — funcione y crezca.
       </p>
-      <a href="/contacto" class="inline-flex items-center gap-[10px] bg-[#f5f5f5] text-[#111111] text-[14px] sm:text-[15px] font-semibold px-5 sm:px-[26px] py-[13px] sm:py-[15px] rounded-full hover:bg-[#d4d4d4] transition-colors shrink-0">
+      <a data-reveal href="/contacto" class="inline-flex items-center gap-[10px] bg-[#f5f5f5] text-[#111111] text-[14px] sm:text-[15px] font-semibold px-5 sm:px-[26px] py-[13px] sm:py-[15px] rounded-full hover:bg-[#d4d4d4] transition-colors shrink-0">
         Trabajemos juntos <span class="svc-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
@@ -45,13 +45,13 @@ const team = [
   <section class="section-full border-t border-[#2a2a2a] bg-[#111111]">
     <div class="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 py-14 sm:py-[clamp(48px,8vh,96px)] grid grid-cols-1 md:grid-cols-[0.8fr_1.4fr] gap-8 md:gap-12">
       <div>
-        <p class="leading-[1.28] tracking-[-0.02em] font-medium mb-8 sm:mb-10" style="font-size: clamp(20px, min(3vw, 5vh), 40px)">
+        <p data-reveal class="leading-[1.28] tracking-[-0.02em] font-medium mb-8 sm:mb-10" style="font-size: clamp(20px, min(3vw, 5vh), 40px)">
           Creemos en el diseño con propósito. Cada proyecto une <strong class="font-extrabold">estética</strong> y <strong class="font-extrabold">estrategia</strong> para que tu marca no solo se vea bien — funcione y crezca.
         </p>
-        <p class="text-[#a3a3a3] leading-[1.6] max-w-[60ch] mb-10 sm:mb-14" style="font-size: clamp(15px, min(1.3vw, 2.2vh), 18px)">
+        <p data-reveal class="text-[#a3a3a3] leading-[1.6] max-w-[60ch] mb-10 sm:mb-14" style="font-size: clamp(15px, min(1.3vw, 2.2vh), 18px)">
           Shape and Code nació en 2026 como el proyecto de dos personas: Melanie, diseñadora, y Luis, programador. Dos perfiles que se complementan y una misma idea: construir algo propio, algo a lo que llamar nuestro. Esa misma ilusión es la que ponemos en cada marca que nos confía su proyecto.
         </p>
-        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6 border-t border-[#2a2a2a] pt-8">
+        <dl data-reveal class="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6 border-t border-[#2a2a2a] pt-8">
           {facts.map((f) => (
             <div>
               <dt class="text-[12px] sm:text-[13px] text-[#8a8a8a]">{f.label}</dt>
@@ -66,9 +66,9 @@ const team = [
   <!-- VALORES -->
   <section class="section-full max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 pt-14 sm:pt-[clamp(56px,9vh,104px)] pb-10">
     <div class="flex justify-between items-end flex-wrap gap-4 mb-8 sm:mb-12">
-      <h2 class="font-extrabold tracking-[-0.03em] leading-none" style="font-size: clamp(26px, min(4vw, 7vh), 56px)">Cómo pensamos</h2>
+      <h2 data-reveal-words class="font-extrabold tracking-[-0.03em] leading-none" style="font-size: clamp(26px, min(4vw, 7vh), 56px)">Cómo pensamos</h2>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#2a2a2a] border border-[#2a2a2a]">
+    <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#2a2a2a] border border-[#2a2a2a]">
       {values.map((v) => (
         <div class="bg-[#1a1a1a] hover:bg-[#252525] transition-colors pt-7 sm:pt-8 px-5 sm:px-[26px] pb-8 sm:pb-10 min-h-[200px] sm:min-h-[clamp(190px,28vh,240px)] flex flex-col justify-between">
           <span class="text-[13px] text-[#8a8a8a]">{v.num}</span>
@@ -84,11 +84,12 @@ const team = [
   <!-- EQUIPO -->
   <section class="section-full max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 py-14 sm:py-[clamp(48px,7.5vh,84px)]">
     <div class="flex justify-between items-end flex-wrap gap-4 mb-[14px]">
-      <h2 class="font-extrabold tracking-[-0.03em] leading-none" style="font-size: clamp(26px, min(4vw, 7vh), 56px)">El equipo</h2>
+      <h2 data-reveal-words class="font-extrabold tracking-[-0.03em] leading-none" style="font-size: clamp(26px, min(4vw, 7vh), 56px)">El equipo</h2>
     </div>
     <div class="border-t border-[#f5f5f5]">
       {team.map((member) => (
         <div
+          data-reveal
           class="team-row py-5 sm:py-[clamp(16px,3vh,30px)] border-b border-[#2a2a2a] flex items-center justify-between gap-4"
         >
           <h3 class="font-bold tracking-[-0.02em] leading-[1.05]" style="font-size: clamp(18px, min(2.4vw, 4.4vh), 32px)">{member.name}</h3>

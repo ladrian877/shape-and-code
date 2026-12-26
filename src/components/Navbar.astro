@@ -78,7 +78,7 @@ const isActive = (href: string) => {
     <div
       data-nav-shell
       class:list={[
-        'relative mx-auto py-[11px] flex items-center justify-between gap-4 rounded-full border',
+        'relative mx-auto py-[9px] lg:py-[11px] flex items-center justify-between gap-4 rounded-full border',
         morph
           ? 'max-w-[1320px] px-0 bg-transparent border-transparent'
           : 'max-w-[900px] px-4 sm:px-5 bg-[rgba(17,17,17,0.90)] backdrop-blur-[16px] border-[#2a2a2a] shadow-[0_2px_24px_rgba(0,0,0,0.07)]',
@@ -88,7 +88,7 @@ const isActive = (href: string) => {
       {brand && (
         <span class="lg:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-semibold text-[15px] tracking-[-0.01em] whitespace-nowrap pointer-events-none">{brand}</span>
       )}
-      <a href={homeHref} class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <a href={homeHref} class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-[44px] min-h-[44px] lg:min-h-0">
         {logo
           ? <img src={logo} alt={logoAlt} class:list={['h-[30px] sm:h-[36px] w-auto block', invertLogo && 'invert']} />
           : <span class="font-extrabold text-[15px] tracking-[-0.01em]">{brand ?? logoAlt}</span>}
@@ -112,10 +112,10 @@ const isActive = (href: string) => {
             {cta.label} <span aria-hidden="true">↗</span>
           </a>
         )}
-        <button data-menu-btn class="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0" aria-label="Abrir menú" aria-expanded="false">
+        <button data-menu-btn class="lg:hidden flex flex-col justify-center items-center gap-[5px] w-11 h-11 -mr-[2px] shrink-0" aria-label="Abrir menú" aria-expanded="false">
           <span data-bar="1" class="w-[22px] h-[2px] bg-[#f5f5f5] block transition-all duration-300 origin-center"></span>
           <span data-bar="2" class="w-[22px] h-[2px] bg-[#f5f5f5] block transition-all duration-300"></span>
-          <span data-bar="3" class="w-[16px] h-[2px] bg-[#f5f5f5] block transition-all duration-300 origin-center self-start ml-[3px]"></span>
+          <span data-bar="3" class="w-[16px] h-[2px] bg-[#f5f5f5] block transition-all duration-300 origin-center self-start ml-[5px]"></span>
         </button>
       </div>
     </div>
@@ -123,13 +123,13 @@ const isActive = (href: string) => {
 
   <!-- Menú móvil a pantalla completa -->
   <div data-menu class="hidden fixed inset-0 z-40 bg-[#111111] flex-col items-center justify-center gap-8">
-    <nav class="flex flex-col items-center gap-7 text-[24px] font-bold tracking-[-0.02em]">
+    <nav class="flex flex-col items-center gap-5 text-[24px] font-bold tracking-[-0.02em]">
       {links.map((link) => (
         <a
           href={link.href}
           data-menu-link
           aria-current={isActive(link.href) ? 'page' : undefined}
-          class:list={['transition-opacity hover:opacity-100', isActive(link.href) ? 'opacity-100' : 'opacity-80']}
+          class:list={['py-1 transition-opacity hover:opacity-100', isActive(link.href) ? 'opacity-100' : 'opacity-80']}
         >
           {link.label}
         </a>

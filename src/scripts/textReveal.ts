@@ -2,12 +2,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { GROUP_OFFSET, START_DELAY } from './animations/config';
-import { wordsReveal, type Split } from './animations/presets';
+import { blockReveal, wordsReveal, type Split } from './animations/presets';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Reveal de entrada por palabras para los titulos de las paginas interiores.
+ * Fundido de entrada del contenido: titulos por palabras y bloques enteros.
  *
  * Cualquier elemento marcado con `data-reveal-words` se parte con SplitText
  * (solo palabras) y cada palabra se funde desde `opacity: 0` en cascada — sin
@@ -27,12 +27,16 @@ gsap.registerPlugin(ScrollTrigger);
  * eso ademas evita que el titulo se apague a media pantalla al subir. Marcar un
  * titulo nuevo = anadirle `data-reveal-words` y nada mas.
  *
+ * `data-reveal` aplica el mismo fundido a un bloque entero, sin partirlo: para
+ * campos de formulario, tarjetas y botones. Arranca con `opacity: 0` y no con
+ * `visibility: hidden` para que los campos sigan siendo enfocables.
+ *
  * El elemento arranca en `visibility: hidden` desde CSS (global.css) para que
  * no parpadee antes de que corra este modulo: los `<script>` de Astro son
  * diferidos. `wordsReveal` lo hace visible justo despues de partirlo.
  */
 
-const SELECTOR = '[data-reveal-words]:not([data-hero-title]):not([data-services-title])';
+const SELECTOR = '[data-reveal-words]:not([data-hero-title]):not([data-services-title]), [data-reveal]';
 
 let cleanup: (() => void) | null = null;
 
@@ -43,7 +47,7 @@ export function initTextReveal() {
   if (!targets.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.set(targets, { visibility: 'visible' });
+    gsap.set(targets, { visibility: 'visible', opacity: 1 });
     return;
   }
 
@@ -58,7 +62,7 @@ export function initTextReveal() {
     if (cancelled) return;
 
     targets.forEach((el, i) => {
-      const split = wordsReveal(el);
+      const split = el.hasAttribute('data-reveal') ? blockReveal(el) : wordsReveal(el);
       splits.push(split);
 
       // `wordsReveal` hace visible el contenedor nada mas partirlo. Sin fijar
