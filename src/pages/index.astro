@@ -262,6 +262,7 @@ const heroMobileAvif = await getImage({
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
           {plans.map((plan) => (
             <article
+              data-reveal
               class:list={[
                 'relative flex flex-col rounded-[14px] border p-6 sm:p-8',
                 plan.featured
@@ -299,7 +300,7 @@ const heroMobileAvif = await getImage({
             </article>
           ))}
         </div>
-        <p class="mt-8 text-[13px] text-[#8a8a8a]">¿Necesitas algo distinto? Preparamos una propuesta a medida.</p>
+        <p data-reveal class="mt-8 text-[13px] text-[#8a8a8a]">¿Necesitas algo distinto? Preparamos una propuesta a medida.</p>
       </div>
     </section>
 

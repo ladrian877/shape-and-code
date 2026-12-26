@@ -132,6 +132,21 @@ export function wordsReveal(el: Element, over?: Partial<Enter>): Split {
 }
 
 /**
+ * El mismo fundido que `wordsReveal` para un bloque entero (campos, tarjetas,
+ * botones), que no se puede partir en palabras.
+ */
+export function blockReveal(el: Element): Split {
+  return {
+    targets: [el],
+    preset: {
+      from: { opacity: 0 },
+      to: { opacity: 1, duration: DURATION.titleWord, ease: EASE.soft },
+    },
+    revert: () => gsap.killTweensOf(el),
+  };
+}
+
+/**
  * Parte el elemento en caracteres y los funde en cascada: efecto de escritura
  * sin el reflow de un typewriter literal (el texto ya ocupa su espacio final,
  * así que nada de debajo se desplaza).
