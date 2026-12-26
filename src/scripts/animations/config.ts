@@ -8,7 +8,7 @@
  */
 
 /** Retardo antes del primer fotograma de cualquier entrada. Convención del
- *  sitio, compartida con el marquee (ver `Marquee.tsx`). */
+ *  sitio. */
 export const START_DELAY = 0.5;
 
 /**
@@ -59,7 +59,7 @@ export const SHIFT = 44;
  *  desde el fondo y crece hasta su tamaño real. */
 export const DEPTH_SCALE = 0.92;
 
-/* --- Scroll: suavizado y parallax (`scrollSmooth.ts`, `parallax.ts`) --- */
+/* --- Scroll: suavizado (`scrollSmooth.ts`) --- */
 
 /**
  * Inercia del scroll, en segundos que tarda el contenido en alcanzar la
@@ -69,14 +69,33 @@ export const DEPTH_SCALE = 0.92;
  */
 export const SMOOTH = { desktop: 1.2, touch: 0.1 } as const;
 
-/**
- * Velocidad de los elementos con parallax, relativa al scroll de la página.
- * `1` = va pegado al scroll; `< 1` = se queda atrás (el clásico "fondo lento").
- * El valor de móvil es más cercano a 1 a propósito: mismo efecto, amplitud
- * reducida, que es lo que aguanta bien una pantalla pequeña.
- */
-export const PARALLAX_SPEED = {
-  heroMedia: { desktop: 0.7, mobile: 0.9 },
+/* --- Cruce Hero -> Servicios (`animations/heroCover.ts`) --- */
+
+export const HERO_COVER = {
+  /**
+   * Opacidad final del contenido del hero cuando Servicios acaba de cubrirlo.
+   * A `1` el hero se ve nitido detras hasta el ultimo pixel y los dos textos
+   * compiten durante el cruce; bajarlo mas lo apaga antes de tiempo.
+   */
+  fadeTo: 0.45,
+
+  /** Escala final: el hero "se aleja" al quedar detras. */
+  scaleTo: 0.96,
+
+  /**
+   * Recorrido de la imagen decorativa mientras el hero esta fijado, en alturas
+   * de viewport. Es el sustituto del antiguo efecto de ScrollSmoother: acotado
+   * a proposito, porque dentro de un pin la imagen no tiene de donde salir.
+   */
+  mediaShift: 0.08,
+
+  /**
+   * Punto en el que entra el contenido de Servicios: su borde superior al 20%
+   * de la altura del viewport, o sea con la seccion cubriendo ya el 80%. Lo
+   * comparten `heroCover.ts` (encabezado) y `servicesCarousel.ts` (tarjeta 01)
+   * para que todo caiga en la misma cascada.
+   */
+  revealAt: 'top 20%',
 } as const;
 
 /* --- Carrusel horizontal de Servicios (`servicesCarousel.ts`) --- */
@@ -100,6 +119,9 @@ export const SERVICES_CARD = {
    * necesidad de una segunda rama de `matchMedia`.
    */
   shiftVw: 12,
+
+  /** Desfase entre las tarjetas que entran juntas al cruzar el umbral. */
+  enterStagger: 0.12,
 } as const;
 
 /* --- Tarjetas en parallax de Trabajo (`animations/workParallax.ts`) --- */
@@ -118,7 +140,8 @@ export const WORK_PARALLAX = {
    * contando la propia sección. Súbelo para que las tarjetas pasen más
    * despacio y el titular aguante más tiempo en pantalla.
    */
-  pinLength: 300,
+  // Calibrado para 2 proyectos. Al añadir más, súbelo (~300 con 6).
+  pinLength: 160,
 
   /**
    * Punto de partida del recorrido vertical, en múltiplos de la altura del
@@ -162,17 +185,11 @@ export const WORK_PARALLAX = {
    * tanto recorrido de scroll para completar un cruce tan corto.
    */
   mobile: {
-    pinLength: 200,
+    // ~60vh de scroll por tarjeta. Súbelo al añadir proyectos (200 con 6).
+    pinLength: 120,
     travelIn: 1.05,
     travelOut: -0.4,
   },
-} as const;
-
-/* --- Entrada de Estudio (`animations/studioIntro.ts`) --- */
-
-export const STUDIO_INTRO = {
-  /** Punto del viewport en el que dispara el trigger de entrada. */
-  start: 'top 75%',
 } as const;
 
 /* --- Scramble de texto de CTA (`animations/ctaIntro.ts`) --- */
@@ -198,27 +215,6 @@ export const SCRAMBLE = {
 export const CTA_INTRO = {
   /** Punto del viewport en el que dispara el trigger de entrada. */
   start: 'top 75%',
-} as const;
-
-/* --- Cursor trail de CTA (`animations/ctaTrail.ts`) --- */
-
-export const CTA_TRAIL = {
-  /** Distancia mínima del cursor entre dos imágenes consecutivas, en px. */
-  spawnDistance: 70,
-  /** Tamaño de cada imagen en pantalla, en px (cuadrado). */
-  size: 180,
-  /** Duración de la aparición y de la salida, en segundos. */
-  popIn: 0.28,
-  popOut: 0.5,
-  /** Segundos que la imagen aguanta a tamaño completo antes de empezar a salir. */
-  hold: 0.3,
-  /** Escala de partida (entra creciendo) y de salida (se aleja creciendo un poco más). */
-  popScale: 0.85,
-  outScale: 1.05,
-  /** Rotación aleatoria máxima por imagen, en grados — rompe la sensación de rejilla. */
-  maxRotate: 6,
-  /** Distancia mínima al borde del viewport, en px. Mismo criterio que `WORK_HINT.edge`. */
-  edge: 12,
 } as const;
 
 /* --- Panel de detalles al vuelo de Trabajo (`animations/workHint.ts`) --- */

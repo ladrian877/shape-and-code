@@ -117,12 +117,15 @@ export function initNavMorph() {
     });
   };
 
-  // Umbral de fijado: el final del hero llega a la altura del header. `start`
-  // como función + `invalidateOnRefresh` para que se remida solo tras un
-  // resize o un `ScrollTrigger.refresh()` (SplitText cambia alturas).
+  // Umbral de fijado: el final del hero llega a la altura del header, expresado
+  // en pixeles absolutos de scroll y NO como `bottom top` sobre el hero. El
+  // hero se fija durante todo su alto (`animations/heroCover.ts`), asi que un
+  // umbral relativo a el se retrasaria esa misma distancia: la capsula no
+  // aparecia hasta casi dos pantallas mas abajo. `start` como función +
+  // `invalidateOnRefresh` para que se remida solo tras un resize o un
+  // `ScrollTrigger.refresh()` (SplitText cambia alturas).
   const pinTrigger = ScrollTrigger.create({
-    trigger: hero,
-    start: () => `bottom top+=${header.offsetHeight}`,
+    start: () => hero.offsetHeight - header.offsetHeight,
     end: 'max',
     invalidateOnRefresh: true,
     onEnter: () => pin(),

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Datos del titular exigidos por la LSSI (art. 10) y el RGPD (art. 13).
+// Pendiente: sustituir por los datos reales antes de publicar.
+const titular = {
+  nombre: '[NOMBRE O RAZÓN SOCIAL]',
+  nif: '[NIF]',
+  domicilio: '[DOMICILIO], Madrid, España',
+  email: 'hola@shapeandcode.agency',
+};
+const updated = '20 de diciembre de 2026';
+---
+<BaseLayout
+  title="Aviso legal y privacidad — Shape and Code"
+  description="Aviso legal, política de privacidad y cookies de Shape and Code."
+>
+  <section class="legal max-w-[1320px] mx-auto px-4 sm:px-6 md:px-8 pt-[120px] sm:pt-[160px] pb-20">
+    <p class="text-[13px] text-[#8a8a8a] tracking-[0.06em] mb-5">ACTUALIZADO EL {updated.toUpperCase()}</p>
+    <h1 class="font-bold leading-[0.94] tracking-[-0.035em] mb-14" style="font-size: clamp(40px, min(7vw, 13vh), 112px)">
+      Aviso legal y privacidad
+    </h1>
+
+    <div class="max-w-[68ch] flex flex-col gap-12 text-[#a3a3a3] text-[15px] sm:text-[16px] leading-[1.65]">
+      <section>
+        <h2>Titular del sitio</h2>
+        <p>En cumplimiento de la Ley 34/2002 (LSSI-CE), este sitio web, shapeandcode.agency, es titularidad de:</p>
+        <dl>
+          <dt>Titular</dt><dd>{titular.nombre}</dd>
+          <dt>NIF</dt><dd>{titular.nif}</dd>
+          <dt>Domicilio</dt><dd>{titular.domicilio}</dd>
+          <dt>Email</dt><dd><a href={`mailto:${titular.email}`}>{titular.email}</a></dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Qué datos tratamos y para qué</h2>
+        <p>
+          Solo tratamos los datos que nos envías por el formulario de contacto o por email: nombre, email,
+          empresa (opcional), presupuesto estimado y el mensaje. Los usamos para responder a tu consulta y, si
+          lo pides, prepararte una propuesta. No los usamos para enviarte publicidad ni los cedemos a terceros
+          con fines comerciales.
+        </p>
+        <p>
+          La base legal es tu consentimiento al enviar el formulario y la aplicación de medidas precontractuales
+          a petición tuya (art. 6.1.a y 6.1.b del RGPD).
+        </p>
+      </section>
+
+      <section>
+        <h2>Cuánto tiempo los guardamos</h2>
+        <p>
+          Mientras dure la conversación y, si no llegamos a trabajar juntos, un máximo de 12 meses. Si pasas a
+          ser cliente, el tiempo que exijan las obligaciones legales y fiscales.
+        </p>
+      </section>
+
+      <section>
+        <h2>Proveedores que acceden a los datos</h2>
+        <ul>
+          <li>
+            <strong>Formspree</strong> (Formspree, Inc., EE. UU.): recibe los mensajes del formulario y nos los
+            reenvía por email. La transferencia internacional se ampara en las garantías adecuadas del RGPD
+            (cláusulas contractuales tipo de la Comisión Europea).
+          </li>
+          <li>
+            <strong>Vercel</strong> (Vercel Inc., EE. UU.): aloja el sitio y nos da estadísticas de visitas
+            agregadas y anónimas, sin cookies.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tus derechos</h2>
+        <p>
+          Puedes pedir acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de
+          tus datos, y retirar tu consentimiento cuando quieras, escribiendo a
+          <a href={`mailto:${titular.email}`}>{titular.email}</a>. Si crees que no hemos atendido bien tu
+          solicitud, puedes reclamar ante la Agencia Española de Protección de Datos
+          (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).
+        </p>
+      </section>
+
+      <section>
+        <h2>Cookies</h2>
+        <p>
+          Este sitio no usa cookies propias ni de terceros. Las estadísticas de visitas se miden sin cookies y
+          sin identificarte, por lo que no necesitamos pedirte permiso para ellas. Las fuentes tipográficas se
+          sirven desde nuestro propio servidor.
+        </p>
+      </section>
+
+      <section>
+        <h2>Propiedad intelectual</h2>
+        <p>
+          Los textos, diseños, logotipos e imágenes de este sitio pertenecen a Shape and Code o a sus clientes,
+          que han autorizado su uso. No se permite reproducirlos sin permiso.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <style>
+    .legal h2 {
+      color: #f5f5f5;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    .legal p + p { margin-top: 12px; }
+    .legal a { color: #f5f5f5; text-decoration: underline; text-underline-offset: 3px; }
+    .legal strong { color: #f5f5f5; font-weight: 600; }
+    .legal ul { display: flex; flex-direction: column; gap: 12px; list-style: disc; padding-left: 20px; }
+    .legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; margin-top: 16px; }
+    .legal dt { color: #8a8a8a; }
+    .legal dd { color: #f5f5f5; }
+  </style>
+</BaseLayout>

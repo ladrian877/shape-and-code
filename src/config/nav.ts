@@ -13,4 +13,4 @@ export const navLinks: NavLink[] = [
   { label: 'Contacto', href: '/contacto' },
 ];
 
-export const navCta = { label: 'Hablemos', href: 'mailto:hola@shapeandcode.agency' };
+export const navCta = { label: 'Hablemos', href: '/contacto' };

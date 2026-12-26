@@ -8,8 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Timeline de entrada de la sección CTA. Bajo el fold: la dispara un
- * `ScrollTrigger` de un solo uso al entrar en viewport, igual que
- * `studioIntro.ts`. Sin `document.fonts.ready`: a diferencia de
+ * `ScrollTrigger` de un solo uso al entrar en viewport. Sin `document.fonts.ready`: a diferencia de
  * `wordsReveal`/`charsReveal`, `scrambleReveal` no mide anchos de palabra ni
  * usa `SplitText`, así que no hace falta ese gate.
  *

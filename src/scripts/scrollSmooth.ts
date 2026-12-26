@@ -17,8 +17,9 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
  *   2. Todo lo que sea `position: fixed` —el navbar— va FUERA del wrapper: un
  *      ancestro con `transform` convierte `fixed` en relativo a ese ancestro.
  *
- * Este módulo debe inicializarse ANTES que `parallax.ts`: los efectos de
- * parallax se registran contra la instancia que se crea aquí.
+ * Este módulo debe inicializarse ANTES que el resto de módulos dirigidos por
+ * scroll: sus ScrollTriggers se registran contra el scroll que gobierna esta
+ * instancia.
  *
  * Con `prefers-reduced-motion: reduce` no se crea nada y la página se queda con
  * el scroll nativo.
@@ -37,9 +38,9 @@ export function initScrollSmooth() {
     content: '#smooth-content',
     smooth: SMOOTH.desktop,
     smoothTouch: SMOOTH.touch,
-    // Los efectos NO se declaran con `data-speed` en el markup: los registra
-    // `parallax.ts` desde JS para que las velocidades salgan de `config.ts` y
-    // `matchMedia` pueda dar valores distintos en desktop y en móvil.
+    // Sin efectos `data-speed`: el único parallax de la home es el de la
+    // imagen del hero y lo mueve `animations/heroCover.ts` con un tween dentro
+    // del pin — los efectos del smoother derivan dentro de un elemento fijado.
     effects: false,
     // Los anchors (`#contacto`, `#top`) los intercepta ScrollSmoother.
     ignoreMobileResize: true,
